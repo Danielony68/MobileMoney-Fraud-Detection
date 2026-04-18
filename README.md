@@ -62,6 +62,8 @@ mobile_money_db
   matplotlib
   ```
 
+
+
 ## 📦 Installation
 
 ### 1. Configuration de la Base de Données
@@ -135,33 +137,23 @@ Le script génère:
 
 Le système utilise une approche probabiliste simple:
 
-| Critère | Critique | Valeur |
-|---------|----------|--------|
+| Critère | Catégorie | Valeur |
+|---------|-----------|--------|
 | **Montant** | Fraude suspectée | > 1000 |
 | **Montant** | Comportement normal | 10-200 |
 | **Localisation** | Normale | RDC |
 | **Localisation** | Suspecte | Internationale |
 | **Probabilité** | Fraude | 10% des transactions |
 
-## 📈 Améliorations Futures
-
-- [ ] Modèle de Machine Learning (Random Forest, XGBoost)
-- [ ] Dashboard interactif (Streamlit, Plotly)
-- [ ] Alertes en temps réel
-- [ ] Analyse comportementale avancée
-- [ ] Integration avec des APIs externes
-- [ ] Tests unitaires complets
-- [ ] Pipeline de validation des données
-- [ ] Export des rapports en PDF
-
 ## 🔒 Sécurité
 
 - Utiliser des variables d'environnement pour les identifiants MySQL
-- Ne jamais commiter les credentials
+- Ne jamais commiter les credentials en clair
 - Valider et sanitizer toutes les entrées
 - Chiffrer les données sensibles en base
+- Utiliser HTTPS en production
 
-**Exemple sécurisé:**
+**Exemple sécurisé avec .env:**
 
 ```python
 import os
@@ -176,14 +168,23 @@ conn = mysql.connector.connect(
 )
 ```
 
+**Fichier .env (à créer):**
+```
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_secure_password
+DB_NAME=mobile_money_db
+```
+
 ## 📝 Structure du Projet
 
 ```
 projet mySQL python/
 ├── README.md                 # Cette documentation
-├── analysis.py              # Script principal d'analyse
-├── mobile_money_db.sql      # Schéma de base de données
-└── .env                     # Variables d'environnement (à créer)
+├── analysis.py               # Script principal d'analyse
+├── mobile_money_db.sql       # Schéma de base de données
+├── .env                      # Variables d'environnement (à créer)
+└── .gitignore               # Fichiers à ignorer (à créer)
 ```
 
 ## 💡 Exemple de Sortie
@@ -205,30 +206,23 @@ min       10.000000
 max       5000.000000
 ```
 
-## 🤝 Contribution
-
-Les contributions sont bienvenues! Pour contribuer:
-
-1. Fork le repository
-2. Créer une branche feature (`git checkout -b feature/AmazingFeature`)
-3. Commit les changements (`git commit -m 'Add AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrir une Pull Request
-
 ## 📄 Licence
 
-Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+Ce projet est open-source et libre d’utilisation à des fins éducatives.
+
+**Conditions:**
+- ⚠️ Inclure une copie de la licence
+- ⚠️ Inclure un avis de copyright
 
 ## 👤 Auteur
 
-Développé comme système de démonstration pour la détection de fraude dans les services financiers mobiles.
+**Daniella Lonyama**
 
-## 📧 Support
 
-Pour toute question ou problème, veuillez ouvrir une issue dans le repository ou contacter l'administrateur du projet.
 
----
+## 📚 Ressources Utiles
 
-**Dernière mise à jour:** 18 Avril 2026
-
-**Version:** 1.0.0
+- [Documentation MySQL](https://dev.mysql.com/doc/)
+- [Documentation Pandas](https://pandas.pydata.org/docs/)
+- [Documentation Matplotlib](https://matplotlib.org/stable/contents.html)
+- [Faker Library](https://faker.readthedocs.io/)
